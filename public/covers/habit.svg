@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8b5cf6" />
+      <stop offset="1" stop-color="#4c1d95" />
+    </linearGradient>
+    <pattern id="cells" width="36" height="36" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="30" height="30" rx="8" fill="#fff" opacity=".22" />
+    </pattern>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg)" />
+  <circle cx="350" cy="40" r="80" fill="#fff" opacity=".1" />
+  <circle cx="30" cy="260" r="70" fill="#000" opacity=".12" />
+  <g transform="translate(74 68)">
+    <rect width="252" height="144" fill="url(#cells)" />
+    <g fill="#c6ff3d">
+      <rect x="3" y="3" width="30" height="30" rx="8" />
+      <rect x="39" y="3" width="30" height="30" rx="8" />
+      <rect x="75" y="3" width="30" height="30" rx="8" />
+      <rect x="111" y="3" width="30" height="30" rx="8" />
+      <rect x="147" y="3" width="30" height="30" rx="8" />
+      <rect x="183" y="3" width="30" height="30" rx="8" />
+      <rect x="219" y="3" width="30" height="30" rx="8" />
+      <rect x="3" y="39" width="30" height="30" rx="8" />
+      <rect x="39" y="39" width="30" height="30" rx="8" />
+      <rect x="75" y="39" width="30" height="30" rx="8" />
+      <rect x="147" y="39" width="30" height="30" rx="8" />
+      <rect x="183" y="39" width="30" height="30" rx="8" />
+      <rect x="3" y="75" width="30" height="30" rx="8" />
+      <rect x="39" y="75" width="30" height="30" rx="8" />
+      <rect x="111" y="75" width="30" height="30" rx="8" />
+      <rect x="3" y="111" width="30" height="30" rx="8" />
+      <rect x="75" y="111" width="30" height="30" rx="8" />
+    </g>
+    <g fill="none" stroke="#0b0d1a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 18l6 6 10-12" />
+      <path d="M48 18l6 6 10-12" />
+      <path d="M84 18l6 6 10-12" />
+      <path d="M120 18l6 6 10-12" />
+      <path d="M156 18l6 6 10-12" />
+      <path d="M192 18l6 6 10-12" />
+      <path d="M228 18l6 6 10-12" />
+    </g>
+  </g>
+  <path d="M338 232c-10-12 6-20 0-34 14 8 18 22 8 34z" fill="#ff6b35" />
+</svg>

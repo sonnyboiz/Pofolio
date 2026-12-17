@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ember &amp; Bean Coffee | Aung Pyae Sone</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fff4e6;
+        --brown: #3b2417;
+        --orange: #ff6b35;
+        --card: #ffe5cc;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--brown);
+        font-family: "Poppins", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      .bar { background: var(--brown); padding: 0.75rem 1.5rem; }
+      .bar a { color: var(--cream); text-decoration: none; font-weight: 600; }
+      .hero { text-align: center; padding: 4rem 1.5rem 3rem; }
+      .cover { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto 1.5rem; border-radius: 1.5rem; box-shadow: 0 12px 30px rgba(59, 36, 23, 0.25); }
+      .hero h1 {
+        font-family: "Permanent Marker", cursive;
+        font-weight: 400;
+        font-size: clamp(2.5rem, 9vw, 5rem);
+        margin: 0;
+        color: var(--orange);
+      }
+      .hero p { max-width: 45ch; margin: 1rem auto 1.5rem; }
+      .btn {
+        display: inline-block;
+        background: var(--orange);
+        color: var(--cream);
+        padding: 0.8rem 1.8rem;
+        border-radius: 999px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      section { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+      h2 { font-family: "Permanent Marker", cursive; font-weight: 400; font-size: 2rem; margin: 0 0 1rem; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+      .tab {
+        background: none;
+        border: 2px solid var(--brown);
+        color: var(--brown);
+        border-radius: 999px;
+        padding: 0.35rem 1.1rem;
+        font: inherit;
+        cursor: pointer;
+      }
+      .tab[aria-pressed="true"] { background: var(--brown); color: var(--cream); }
+      .menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+      .item { background: var(--card); border-radius: 1.25rem; padding: 1.1rem 1.25rem; }
+      .item h3 { margin: 0; font-size: 1.05rem; display: flex; justify-content: space-between; gap: 1rem; }
+      .item p { margin: 0.35rem 0 0; font-size: 0.9rem; opacity: 0.8; }
+      .hours { background: var(--brown); color: var(--cream); border-radius: 1.5rem; padding: 1.5rem; }
+      .hours h2 { color: var(--orange); }
+      .hours ul { list-style: none; margin: 0; padding: 0; }
+      .hours li { display: flex; justify-content: space-between; padding: 0.35rem 0; border-bottom: 1px solid rgba(255, 244, 230, 0.2); }
+      footer { text-align: center; padding: 2rem; opacity: 0.7; }
+    </style>
+  </head>
+  <body>
+    <div class="bar"><a href="/">&larr; Back to portfolio</a></div>
+
+    <header class="hero">
+      <img class="cover" src="/covers/coffee.svg" alt="A steaming cup of coffee surrounded by coffee beans" />
+      <h1>Ember &amp; Bean</h1>
+      <p>Small-batch coffee, fresh pastries and a warm corner to get your work done. A concept site by Aung Pyae Sone.</p>
+      <a class="btn" href="#menu">See the menu</a>
+    </header>
+
+    <section id="menu">
+      <h2>Menu</h2>
+      <div class="tabs" id="tabs"></div>
+      <div class="menu" id="items"></div>
+    </section>
+
+    <section>
+      <div class="hours">
+        <h2>Opening hours</h2>
+        <ul>
+          <li><span>Mon - Fri</span><span>7:00 - 18:00</span></li>
+          <li><span>Saturday</span><span>8:00 - 20:00</span></li>
+          <li><span>Sunday</span><span>8:00 - 16:00</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>Ember &amp; Bean is a made-up coffee shop for portfolio purposes.</footer>
+
+    <script>
+      const menu = {
+        Coffee: [
+          ["Espresso", "$3", "Rich, bold and short."],
+          ["Flat White", "$4.5", "Velvety milk over a double shot."],
+          ["Cold Brew", "$5", "Steeped for 18 hours, served over ice."]
+        ],
+        Tea: [
+          ["Jasmine Green", "$3.5", "Light and floral."],
+          ["Masala Chai", "$4.5", "Spiced black tea with steamed milk."]
+        ],
+        Bites: [
+          ["Butter Croissant", "$3.5", "Baked fresh every morning."],
+          ["Banana Bread", "$4", "Thick slice with a touch of cinnamon."],
+          ["Avocado Toast", "$7", "Sourdough, lime and chili flakes."]
+        ]
+      };
+      let active = "Coffee";
+      const tabs = document.getElementById("tabs");
+      const items = document.getElementById("items");
+
+      function show() {
+        items.innerHTML = "";
+        menu[active].forEach(([name, price, desc]) => {
+          const d = document.createElement("div");
+          d.className = "item";
+          const h = document.createElement("h3");
+          const n = document.createElement("span");
+          n.textContent = name;
+          const p = document.createElement("span");
+          p.textContent = price;
+          h.append(n, p);
+          const t = document.createElement("p");
+          t.textContent = desc;
+          d.append(h, t);
+          items.appendChild(d);
+        });
+        [...tabs.children].forEach((b) => b.setAttribute("aria-pressed", String(b.textContent === active)));
+      }
+      Object.keys(menu).forEach((k) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tab";
+        b.textContent = k;
+        b.onclick = () => {
+          active = k;
+          show();
+        };
+        tabs.appendChild(b);
+      });
+      show();
+    </script>
+  </body>
+</html>

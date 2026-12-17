@@ -1,0 +1,268 @@
+/* Hero blurb */
+.hero-blurb {
+  max-width: 48ch;
+  margin: 0.25rem 0 0;
+  opacity: 0.85;
+}
+
+/* About */
+.about-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .about-grid {
+    grid-template-columns: minmax(0, 300px) 1fr;
+  }
+}
+
+.about-photo {
+  position: relative;
+  justify-self: center;
+  width: min(100%, 300px);
+  margin: 0;
+}
+
+.about-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--lime);
+  border-radius: 2rem;
+  transform: translate(12px, 12px);
+}
+
+.about-photo img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 50% 60%;
+  border-radius: 2rem;
+  background: var(--bg);
+}
+
+.about-text p {
+  margin: 0 0 1rem;
+}
+
+.about-text strong {
+  color: var(--text);
+}
+
+.about-goal {
+  margin: 1.5rem 0 0;
+  padding-left: 1rem;
+  border-left: 6px solid var(--lime);
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.facts li {
+  padding: 0.9rem 1.1rem;
+  background: var(--bg);
+  border-radius: 1rem;
+}
+
+.facts b {
+  display: block;
+  color: var(--lime);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.facts span {
+  font-size: 0.95rem;
+}
+
+/* Fun to work with */
+.collab-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+@media (min-width: 760px) {
+  .collab-grid {
+    grid-template-columns: minmax(0, 280px) 1fr;
+  }
+}
+
+.polaroid {
+  justify-self: center;
+  width: min(100%, 280px);
+  margin: 0;
+  padding: 0.75rem 0.75rem 1rem;
+  background: var(--text);
+  border-radius: 0.75rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  transform: rotate(-3deg);
+  transition: transform 0.25s;
+}
+
+.polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 70%;
+  border-radius: 0.35rem;
+  background: var(--bg);
+}
+
+.polaroid figcaption {
+  margin-top: 0.75rem;
+  color: var(--bg);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  text-align: center;
+}
+
+.traits {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traits li {
+  padding: 1rem 1.25rem;
+  background: var(--bg);
+  border-left: 6px solid var(--violet);
+  border-radius: 1rem;
+}
+
+.traits li:nth-child(2) {
+  border-left-color: var(--lime);
+}
+
+.traits h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.05rem;
+}
+
+.traits p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Sport banner */
+.sport {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 34rem;
+  margin: 2rem;
+  padding: 2rem;
+  overflow: hidden;
+  border-radius: 2rem;
+  background: var(--panel);
+}
+
+.sport-photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 40% 55%;
+  transition: transform 0.6s;
+}
+
+.sport:hover .sport-photo {
+  transform: scale(1.04);
+}
+
+.sport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    to top,
+    rgba(11, 13, 26, 0.92) 0%,
+    rgba(11, 13, 26, 0.55) 40%,
+    rgba(11, 13, 26, 0) 75%
+  );
+}
+
+.sport-inner {
+  max-width: 26rem;
+}
+
+.sport-kicker {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.9rem;
+  background: var(--lime);
+  border-radius: 999px;
+  color: var(--bg);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.sport-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.sport-inner p {
+  margin: 0 0 0.75rem;
+}
+
+.sport-joke {
+  color: var(--lime);
+  font-weight: 600;
+}
+
+@media (min-width: 800px) {
+  .sport {
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 32rem;
+    padding: 3rem;
+  }
+
+  .sport::after {
+    background: linear-gradient(
+      270deg,
+      rgba(11, 13, 26, 0.92) 0%,
+      rgba(11, 13, 26, 0.6) 45%,
+      rgba(11, 13, 26, 0) 75%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sport-photo,
+  .polaroid {
+    transition: none;
+  }
+}

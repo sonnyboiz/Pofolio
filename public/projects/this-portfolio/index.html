@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>This Portfolio | Case Study</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0d1a;
+        --panel: #12152b;
+        --violet: #7c3aed;
+        --lime: #c6ff3d;
+        --text: #f4f4f8;
+        --muted: #a0a3bd;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Poppins", system-ui, sans-serif;
+        line-height: 1.6;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+      .back { color: var(--lime); text-decoration: none; font-weight: 600; }
+      .cover { display: block; width: 100%; max-width: 360px; height: auto; margin: 1.25rem 0 0; border-radius: 1.5rem; }
+      h1 {
+        font-family: "Permanent Marker", cursive;
+        font-weight: 400;
+        font-size: clamp(2rem, 7vw, 3.25rem);
+        margin: 1.5rem 0 0.25rem;
+      }
+      h2 { font-family: "Permanent Marker", cursive; font-weight: 400; margin: 0 0 0.75rem; }
+      .sub { color: var(--muted); margin: 0 0 2rem; }
+      .panel { background: var(--panel); border-radius: 1.5rem; padding: 1.5rem; margin-bottom: 1.5rem; }
+      .panel p, .panel li { color: var(--muted); }
+      .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; margin: 0; padding: 0; }
+      .tags li {
+        border: 2px solid var(--violet);
+        border-radius: 999px;
+        padding: 0.2rem 0.9rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+      ul.plain { padding-left: 1.2rem; margin: 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="/">&larr; Back to portfolio</a>
+      <img class="cover" src="/covers/portfolio.svg" alt="A browser window showing a portfolio homepage" />
+      <h1>This Portfolio</h1>
+      <p class="sub">The site you are looking at, designed and built by Aung Pyae Sone.</p>
+
+      <div class="panel">
+        <h2>The goal</h2>
+        <p>
+          Make a playful, fast portfolio that shows who I am as a designer and
+          developer, instead of a plain list of links.
+        </p>
+      </div>
+
+      <div class="panel">
+        <h2>Built with</h2>
+        <ul class="tags">
+          <li>React</li>
+          <li>Vite</li>
+          <li>JavaScript</li>
+          <li>CSS</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>What I focused on</h2>
+        <ul class="plain">
+          <li>A bold dark theme with lime and violet accents.</li>
+          <li>A mobile menu that opens and closes with a button.</li>
+          <li>Reusable project cards built as a React component.</li>
+          <li>Smooth scrolling between sections.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>What I learned</h2>
+        <p>
+          Breaking a page into small components makes it much easier to add new
+          projects, and CSS variables keep colors consistent everywhere.
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

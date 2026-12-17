@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Static | Band Landing Page</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #04101c;
+        --sky: #38bdf8;
+        --pink: #f472b6;
+        --text: #eaf6ff;
+        --muted: #8fb0c8;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Poppins", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      .bar { padding: 0.75rem 1.5rem; }
+      .bar a { color: var(--sky); text-decoration: none; font-weight: 600; }
+      .cover { display: block; width: 100%; max-width: 380px; height: auto; margin: 0 auto 1.5rem; border-radius: 1.5rem; box-shadow: 0 0 40px rgba(56, 189, 248, 0.35); }
+      .hero {
+        text-align: center;
+        padding: 4rem 1.5rem 3rem;
+        background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.35), transparent 60%);
+      }
+      .hero h1 {
+        font-family: "Permanent Marker", cursive;
+        font-weight: 400;
+        font-size: clamp(3rem, 12vw, 6.5rem);
+        margin: 0;
+        line-height: 1;
+        color: var(--sky);
+        text-shadow: 0 0 24px rgba(56, 189, 248, 0.6);
+      }
+      .hero p { color: var(--muted); max-width: 40ch; margin: 1rem auto 1.5rem; }
+      .btn {
+        display: inline-block;
+        background: var(--pink);
+        color: var(--bg);
+        border: 0;
+        padding: 0.8rem 1.8rem;
+        border-radius: 999px;
+        font: inherit;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      section { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem; }
+      h2 { font-family: "Permanent Marker", cursive; font-weight: 400; font-size: 2rem; margin: 0 0 1rem; }
+      .shows { list-style: none; margin: 0; padding: 0; }
+      .shows li {
+        display: grid;
+        grid-template-columns: 5rem 1fr auto;
+        gap: 1rem;
+        align-items: center;
+        padding: 1rem 0;
+        border-bottom: 1px solid rgba(56, 189, 248, 0.25);
+      }
+      .date { color: var(--sky); font-weight: 600; }
+      .city small { display: block; color: var(--muted); }
+      .tix { color: var(--pink); font-weight: 600; text-decoration: none; }
+      .tix.sold { color: var(--muted); text-decoration: line-through; }
+      .tracks { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+      .track {
+        background: rgba(56, 189, 248, 0.08);
+        border: 2px solid rgba(56, 189, 248, 0.3);
+        border-radius: 1.25rem;
+        padding: 1rem;
+      }
+      .track b { display: block; color: var(--sky); }
+      .track span { color: var(--muted); font-size: 0.85rem; }
+      form { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+      input[type="email"] {
+        flex: 1;
+        min-width: 200px;
+        padding: 0.8rem 1.2rem;
+        border-radius: 999px;
+        border: 2px solid var(--sky);
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+      }
+      #msg { margin-top: 0.75rem; color: var(--sky); min-height: 1.5rem; }
+      footer { text-align: center; padding: 2rem; color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="bar"><a href="/">&larr; Back to portfolio</a></div>
+
+    <header class="hero">
+      <img class="cover" src="/covers/band.svg" alt="A neon retro sun over a glowing grid horizon" />
+      <h1>NEON STATIC</h1>
+      <p>Synth-pop for late-night drives. New album "After Hours" out now.</p>
+      <a class="btn" href="#join">Join the mailing list</a>
+    </header>
+
+    <section>
+      <h2>Tour dates</h2>
+      <ul class="shows">
+        <li><span class="date">MAR 14</span><span class="city">Bangkok<small>The Basement</small></span><a class="tix" href="#join">Tickets</a></li>
+        <li><span class="date">MAR 21</span><span class="city">Chiang Mai<small>Lantern Hall</small></span><a class="tix" href="#join">Tickets</a></li>
+        <li><span class="date">APR 04</span><span class="city">Yangon<small>Riverside Stage</small></span><span class="tix sold">Sold out</span></li>
+        <li><span class="date">APR 18</span><span class="city">Singapore<small>Neon Room</small></span><a class="tix" href="#join">Tickets</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Latest tracks</h2>
+      <div class="tracks">
+        <div class="track"><b>After Hours</b><span>3:42</span></div>
+        <div class="track"><b>Static Hearts</b><span>4:05</span></div>
+        <div class="track"><b>Midnight Signal</b><span>3:18</span></div>
+        <div class="track"><b>Glow</b><span>2:57</span></div>
+      </div>
+    </section>
+
+    <section id="join">
+      <h2>Stay in the loop</h2>
+      <form id="form">
+        <input id="email" type="email" placeholder="you@example.com" required aria-label="Email address" />
+        <button class="btn" type="submit">Sign up</button>
+      </form>
+      <p id="msg" aria-live="polite"></p>
+    </section>
+
+    <footer>Neon Static is a fictional band made for this portfolio.</footer>
+
+    <script>
+      document.getElementById("form").onsubmit = (e) => {
+        e.preventDefault();
+        document.getElementById("msg").textContent =
+          "Thanks! This is a demo, so nothing was actually sent.";
+        e.target.reset();
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Idea Lab | Aung Pyae Sone</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0d1a;
+        --panel: #12152b;
+        --violet: #7c3aed;
+        --lime: #c6ff3d;
+        --pink: #f472b6;
+        --text: #f4f4f8;
+        --muted: #a0a3bd;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Poppins", system-ui, sans-serif;
+        line-height: 1.5;
+      }
+      .wrap { max-width: 720px; margin: 0 auto; padding: 1.5rem; }
+      .back { color: var(--lime); text-decoration: none; font-weight: 600; }
+      .cover { display: block; width: 100%; max-width: 360px; height: auto; margin: 1.25rem 0 0; border-radius: 1.5rem; }
+      h1 {
+        font-family: "Permanent Marker", cursive;
+        font-weight: 400;
+        font-size: clamp(2rem, 7vw, 3.25rem);
+        margin: 1.5rem 0 0.25rem;
+      }
+      .sub { color: var(--muted); margin: 0 0 2rem; }
+      .panel { background: var(--panel); border-radius: 1.5rem; padding: 1.5rem; }
+      label { display: block; font-weight: 600; margin: 0 0 0.5rem; }
+      .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+      .chip {
+        background: none;
+        color: var(--text);
+        border: 2px solid var(--violet);
+        border-radius: 999px;
+        padding: 0.4rem 1rem;
+        font: inherit;
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] { background: var(--violet); }
+      .go {
+        background: var(--pink);
+        color: var(--bg);
+        border: 0;
+        border-radius: 999px;
+        padding: 0.8rem 1.8rem;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .go:hover { transform: translateY(-3px); }
+      .idea {
+        margin-top: 1.5rem;
+        padding: 1.25rem;
+        background: var(--bg);
+        border-left: 6px solid var(--pink);
+        border-radius: 1rem;
+      }
+      .idea h2 { margin: 0 0 0.5rem; font-size: 1.25rem; }
+      .idea p { margin: 0.25rem 0; color: var(--muted); }
+      .idea .prompt { color: var(--text); font-style: italic; }
+      .row { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1rem; }
+      .small {
+        background: none;
+        color: var(--lime);
+        border: 2px solid var(--lime);
+        border-radius: 999px;
+        padding: 0.3rem 1rem;
+        font: inherit;
+        cursor: pointer;
+      }
+      .saved { margin-top: 2rem; }
+      .saved li { color: var(--muted); margin: 0.25rem 0; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <a class="back" href="/">&larr; Back to portfolio</a>
+      <img class="cover" src="/covers/idea-lab.svg" alt="A glowing lightbulb surrounded by sparkles" />
+      <h1>Claude Idea Lab</h1>
+      <p class="sub">
+        Not sure what to build with Claude? Pick a vibe and a size, and get a
+        project idea plus a ready-to-paste prompt.
+      </p>
+
+      <div class="panel">
+        <label>What do you want to make?</label>
+        <div class="chips" id="topics"></div>
+
+        <label>How big?</label>
+        <div class="chips" id="sizes"></div>
+
+        <button class="go" id="spark" type="button">Spark an idea</button>
+
+        <div class="idea" id="result" hidden aria-live="polite"></div>
+
+        <div class="saved" id="savedBox" hidden>
+          <label>Saved ideas</label>
+          <ul id="saved"></ul>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const topics = {
+        "Website": [
+          ["Pet adoption landing page", "a friendly landing page for a local animal shelter with a photo grid and an adopt button"],
+          ["Plant care guide", "a plant care site where you search a plant and see watering, light and soil tips"],
+          ["Mini food blog", "a clean food blog with recipe cards and a dark-mode toggle"]
+        ],
+        "Game": [
+          ["Reaction timer", "a reaction-time game that measures how fast you click and saves your best score"],
+          ["Word scramble", "a word scramble game with a timer and three difficulty levels"],
+          ["Memory match", "a memory card game with animated flips and a move counter"]
+        ],
+        "Tool": [
+          ["Study planner", "a study planner where you add subjects, deadlines and see what is due first"],
+          ["Budget splitter", "a tool that splits a bill between friends, including tip and tax"],
+          ["Pomodoro timer", "a pomodoro timer with focus and break modes and a sound when time is up"]
+        ],
+        "Art": [
+          ["Generative poster", "a page that draws a new colorful generative poster every time you click"],
+          ["Palette maker", "a color palette generator where you can lock colors you like"],
+          ["Doodle wall", "a canvas where you doodle with different brushes and download the picture"]
+        ]
+      };
+      const sizes = {
+        "Quick (1 hour)": "Keep it to one HTML file with simple JavaScript.",
+        "Medium (a weekend)": "Use React with a few components and save data in localStorage.",
+        "Big (a week)": "Use a React frontend and a FastAPI backend with a small database."
+      };
+
+      let topic = "Website";
+      let size = "Quick (1 hour)";
+      let current = null;
+      const saved = [];
+
+      function chips(el, items, get, set) {
+        el.innerHTML = "";
+        items.forEach((name) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "chip";
+          b.textContent = name;
+          b.setAttribute("aria-pressed", String(name === get()));
+          b.onclick = () => {
+            set(name);
+            [...el.children].forEach((c) =>
+              c.setAttribute("aria-pressed", String(c.textContent === name))
+            );
+          };
+          el.appendChild(b);
+        });
+      }
+      chips(document.getElementById("topics"), Object.keys(topics), () => topic, (v) => (topic = v));
+      chips(document.getElementById("sizes"), Object.keys(sizes), () => size, (v) => (size = v));
+
+      function spark() {
+        const list = topics[topic];
+        const [title, what] = list[Math.floor(Math.random() * list.length)];
+        const prompt = `Help me build ${what}. ${sizes[size]} Explain each step like I'm a beginner and ask me before making big decisions.`;
+        current = { title, what, prompt };
+        const box = document.getElementById("result");
+        box.hidden = false;
+        box.innerHTML = "";
+        const h = document.createElement("h2");
+        h.textContent = title;
+        const p1 = document.createElement("p");
+        p1.textContent = "Build " + what + ".";
+        const p2 = document.createElement("p");
+        p2.className = "prompt";
+        p2.textContent = "Prompt for Claude: " + prompt;
+        const row = document.createElement("div");
+        row.className = "row";
+        const copy = document.createElement("button");
+        copy.className = "small";
+        copy.type = "button";
+        copy.textContent = "Copy prompt";
+        copy.onclick = async () => {
+          try {
+            await navigator.clipboard.writeText(prompt);
+            copy.textContent = "Copied!";
+          } catch (e) {
+            copy.textContent = "Copy failed";
+          }
+          setTimeout(() => (copy.textContent = "Copy prompt"), 1500);
+        };
+        const save = document.createElement("button");
+        save.className = "small";
+        save.type = "button";
+        save.textContent = "Save idea";
+        save.onclick = () => {
+          if (!saved.includes(title)) saved.push(title);
+          const ul = document.getElementById("saved");
+          ul.innerHTML = "";
+          saved.forEach((s) => {
+            const li = document.createElement("li");
+            li.textContent = s;
+            ul.appendChild(li);
+          });
+          document.getElementById("savedBox").hidden = false;
+        };
+        row.append(copy, save);
+        box.append(h, p1, p2, row);
+      }
+      document.getElementById("spark").onclick = spark;
+    </script>
+  </body>
+</html>
